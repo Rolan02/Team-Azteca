@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package com.baz.hub.pagos.validate_token;
+
+option java_package = "com.baz.hub.pagos.validate_token";
+option java_outer_classname = "ValidateTokenProto";
+option java_multiple_files = true;
+
+service ValidateTokenService {
+    rpc ValidateToken(ValidateTokenRequest) returns (ValidateTokenResponse);
+}
+
+message ValidateTokenRequest {
+  string token = 1;
+  string json_body = 2;
+}
+
+message ValidateTokenResponse {
+  bool valid = 1;
+}

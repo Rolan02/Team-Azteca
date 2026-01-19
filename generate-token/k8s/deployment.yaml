@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: token-generate
+  labels:
+    app: token-generate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: token-generate
+  template:
+    metadata:
+      labels:
+        app: token-generate
+    spec:
+      containers:
+        - name: token-generate
+          image: token-generate:1.2
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 9090

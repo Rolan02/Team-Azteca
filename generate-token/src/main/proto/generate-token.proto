@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package com.baz.hub.pagos.generate_token;
+
+option java_package = "com.baz.hub.pagos.generate_token";
+option java_outer_classname = "GenerateTokenProto";
+option java_multiple_files = true;
+
+service GenerateTokenService {
+    rpc GenerateToken(GenerateTokenRequest) returns (GenerateTokenResponse);
+}
+
+message GenerateTokenRequest {
+    string ref_business = 1;
+    string fingerprint = 2;
+}
+
+message GenerateTokenResponse {
+    string id_password_security = 1;
+    string token = 2;
+}
